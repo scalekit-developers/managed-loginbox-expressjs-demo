@@ -32,7 +32,7 @@ const scalekit = new Scalekit(
   process.env.SCALEKIT_CLIENT_SECRET
 );
 
-console.log('ScaleKit initialized successfully');
+console.log('Scalekit initialized successfully');
 
 // Mock user data (replace with database in production)
 const users = [
