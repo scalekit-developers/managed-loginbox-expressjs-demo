@@ -1,87 +1,80 @@
-# Single Sign On Example App with Scalekit
+# Scalekit managed login: browser → Scalekit SSO
 
-A simple web application demonstrating Single Sign-On (SSO) authentication using Scalekit, Node.js, Express, and Tailwind CSS. This example shows how to implement secure authentication flows using Scalekit's SSO service.
+An Express app that signs a user in with Scalekit's hosted login and shows their profile. Scalekit handles login, so the code never stores a long-lived token of its own.
 
-Scalekit provides auth and actions on behalf of users, with 600+ connectors and 35,000+ tools.
+**Apps:** this app · **Scalekit:** SSO, sessions
 
-![App Overview](public/images/login-page.png)
-
-For more screenshots, see the [screenshots folder](public/images).
-
-## Clone this repo
+## Run it with your agent
 
 ```bash
 git clone https://github.com/scalekit-developers/managed-loginbox-expressjs-demo.git
 cd managed-loginbox-expressjs-demo
 ```
 
-## Features
+Start your coding agent (Claude Code, Codex, Cursor…) in that folder and paste:
 
-- Single Sign-On (SSO) authentication powered by Scalekit
-- Secure user authentication and session management
-- Profile viewing and management after successful login
-- Clean and modern UI using Tailwind CSS
-- Server-side rendering with EJS templates
-- Example of Scalekit SSO integration
+```text
+Run this example. Install Scalekit's setup skill with
+`npx skills add scalekit-inc/authstack --skill setup-saaskit`,
+then follow "How to run this example" in this folder's AGENTS.md.
+```
 
-## Setup
+Your agent asks you to paste your Scalekit API credentials into `.env` yourself, so they never pass through the chat.
 
-You can use either Bun or npm to run this project.
+**Expected result:** open http://localhost:3000/scalekit-login and the browser goes to your environment's `/oauth/authorize`. Sign in with any `@example.com` address, complete Scalekit's SSO simulator, and the profile page shows your name and email.
 
-### Using Bun (Recommended)
+Your agent reads [`AGENTS.md`](AGENTS.md) for the connections, env vars, expected output, safe-first-run rules and gotchas.
 
-1. Install dependencies:
+## Prerequisites
+
+- Node.js 20+ and npm, or [Bun](https://bun.sh)
+- A [Scalekit](https://scalekit.com) account
+
+## Run it yourself
+
+1. In the Scalekit dashboard, open **Developers → Settings → API Credentials** and copy the environment URL, client ID and client secret. Under **Authentication → Redirect URLs**, add `http://localhost:3000/api/callback`.
+2. `cp .env.example .env` and paste the three Scalekit values. Replace `SESSION_SECRET` and `JWT_SECRET` with long random strings. Each variable has a one-line comment.
+3. Install, build the CSS, and run with npm:
+
+   ```bash
+   npm install
+   npm run build:css
+   npm start
+   ```
+
+4. Open http://localhost:3000 and choose the Scalekit login, or open http://localhost:3000/scalekit-login.
+
+Bun works too. There is a `bun.lockb` and no npm lockfile:
 
 ```bash
 bun install
-```
-
-2. Build Tailwind CSS:
-
-```bash
 bun run build:css
-```
-
-3. Start the server:
-
-```bash
 bun run dev
 ```
 
-### Using npm
+The local demo user on the home page is `demo@example.com` / `demo123`. SSO does not use that password.
 
-1. Install dependencies:
+![Login page](public/images/login-page.png)
 
-```bash
-npm install
-```
+## How it works
 
-2. Build Tailwind CSS:
+| Step | What happens | Scalekit call |
+|---|---|---|
+| 1 | `GET /scalekit-login` redirects to the authorize URL with `openid profile email offline_access` and `prompt=create` | `getAuthorizationUrl` |
+| 2 | Scalekit redirects to `GET /api/callback`. The app exchanges the code at `/oauth/token` and stores the session | HTTP `POST` (not the SDK) |
+| 3 | `/profile` renders the ID token claims | |
+| 4 | Logout with an ID token redirects to `{SCALEKIT_ENVIRONMENT_URL}/end_session` | |
 
-```bash
-npm run build:css
-```
+SDK: `@scalekit-sdk/node` 2.24+. `import { Scalekit }` is the 2.x client.
 
-3. Start the server:
+## Troubleshooting
 
-```bash
-npm run dev
-```
+| Symptom | Fix |
+|---|---|
+| `redirect_uri` mismatch | The dashboard URL must be `http://localhost:3000/api/callback`. It is hard-coded in `server.js` and does not follow `PORT` |
+| Unstyled page | Run `npm run build:css` (or `bun run build:css`). The templates load `/css/output.css` |
+| Login returns the home page with an error | Check the three `SCALEKIT_` values in `.env`, then restart `npm start` |
 
-4. Visit http://localhost:3000 in your browser
+## Files
 
-## Demo Credentials
-
-- Email: demo@example.com
-- Password: demo123
-
-## Technologies Used
-
-- Scalekit SSO Service
-- Bun.js Runtime
-- Node.js
-- Express.js
-- EJS Templates
-- Tailwind CSS
-- express-session for session management
-- bcryptjs for password hashing
+`server.js` (routes and Scalekit client) · `views/` (EJS) · `public/css/input.css` (Tailwind source) · `.env.example`
