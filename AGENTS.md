@@ -1,4 +1,4 @@
-# AGENTS.md: Scalekit managed login box (.)
+# AGENTS.md: Scalekit managed login box (managed-loginbox-expressjs-demo)
 
 Node Express app that signs users in with Scalekit SSO: `/scalekit-login` redirects to Scalekit, and `/profile` shows the ID token claims. Entry point: `server.js`.
 
@@ -34,7 +34,6 @@ No extra organization or SSO connection. Scopes and `prompt=create` are set in `
 | `SESSION_SECRET` | Any long random string. Signs the session cookie | yes |
 | `JWT_SECRET` | Any long random string. This app's own JWT checks, not the Scalekit token | yes |
 | `DEMO_USER_PASSWORD` | Sample `demo123` for the README. `server.js` does not read it | no |
-| `CSRF_SECRET` | Sample only. No route reads it | no |
 
 ## Setup and run (from this folder)
 ```bash
@@ -56,5 +55,5 @@ npm start
 ## Gotchas
 - `redirect_uri` mismatch: the Redirect URI in `.env` must match the dashboard entry exactly, including the port and path.
 - The Redirect URI is hard-coded to `http://localhost:3000/api/callback` in `server.js`. Changing `PORT` does not change it.
-- `DEMO_USER_PASSWORD` and `CSRF_SECRET` are in `.env.example` and are not read. The demo password is the hash already in `server.js`. There is no `/api/csrf-token` route.
+- `DEMO_USER_PASSWORD` is in `.env.example` for the README demo login but is not read: the demo password is the hash already in `server.js`. There is no `/api/csrf-token` route.
 - Do not add a lockfile. `bun.lockb` stays. This setup uses npm, which needs no lockfile here (`npm install`).
