@@ -37,3 +37,7 @@ temp/
 
 # Debug
 .debug/
+
+# Scalekit setup skill (installed by the README's agent prompt)
+.agents/
+skills-lock.json
