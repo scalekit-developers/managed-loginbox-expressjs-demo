@@ -6,17 +6,15 @@ An Express app that signs a user in with Scalekit's hosted login and shows their
 
 ## Run it with your agent
 
-```bash
-git clone https://github.com/scalekit-developers/managed-loginbox-expressjs-demo.git
-cd managed-loginbox-expressjs-demo
-```
-
-Start your coding agent (Claude Code, Codex, Cursor…) in that folder and paste:
+Paste this into your coding agent (Claude Code, Codex, Cursor…). It clones the repo if you haven't:
 
 ```text
-Run this example. Install Scalekit's setup skill with
+Run the Scalekit example at https://github.com/scalekit-developers/managed-loginbox-expressjs-demo.
+If the current folder isn't this example in a clone of that repo, run
+`git clone https://github.com/scalekit-developers/managed-loginbox-expressjs-demo.git` and `cd managed-loginbox-expressjs-demo`.
+Then install Scalekit's setup skill there with
 `npx skills add scalekit-inc/authstack --skill setup-saaskit`,
-then follow "How to run this example" in this folder's AGENTS.md.
+and follow "How to run this example" in that folder's AGENTS.md.
 ```
 
 Your agent asks you to paste your Scalekit API credentials into `.env` yourself, so they never pass through the chat.
@@ -31,6 +29,13 @@ Your agent reads [`AGENTS.md`](AGENTS.md) for the connections, env vars, expecte
 - A [Scalekit](https://scalekit.com) account
 
 ## Run it yourself
+
+Clone the repo:
+
+```bash
+git clone https://github.com/scalekit-developers/managed-loginbox-expressjs-demo.git
+cd managed-loginbox-expressjs-demo
+```
 
 1. In the Scalekit dashboard, open **Developers → Settings → API Credentials** and copy the environment URL, client ID and client secret. Under **Authentication → Redirect URLs**, add `http://localhost:3000/api/callback`.
 2. `cp .env.example .env` and paste the three Scalekit values. Replace `SESSION_SECRET` and `JWT_SECRET` with long random strings. Each variable has a one-line comment.
